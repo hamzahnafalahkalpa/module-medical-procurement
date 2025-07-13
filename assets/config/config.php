@@ -1,11 +1,22 @@
 <?php
 
-use Hanafalah\ModuleMedicalProcurement\Models\Procurement\MedicalProcurement;
 use Hanafalah\ModuleProcurement\Commands;
 
 return [
-    'commands' => [
-        Commands\InstallMakeCommand::class
+    'namespace' => 'Hanafalah\\ModuleMedicalProcurement',
+    'app' => [
+        'contracts' => [
+            //ADD YOUR CONTRACTS HERE
+        ]
+    ],
+    'libs' => [
+        'model' => 'Models',
+        'contract' => 'Contracts',
+        'schema' => 'Schemas',
+        'database' => 'Database',
+        'data' => 'Data',
+        'resource' => 'Resources',
+        'migration' => '../assets/database/migrations'
     ],
     'libs' => [
         'model' => 'Models',
@@ -13,7 +24,9 @@ return [
     ],
     'database' => [
         'models' => [
-            'MedicalProcurement' => MedicalProcurement::class
         ]
+        ],
+    'commands' => [
+        Commands\InstallMakeCommand::class
     ],
 ];
