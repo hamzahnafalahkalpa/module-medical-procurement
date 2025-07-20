@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Model;
 class MedicalProcurement extends Procurement implements ContractsMedicalProcurement
 {
     protected string $__entity = 'MedicalProcurement';
-    public static $medical_procurement_model;
+    public $medical_procurement_model;
 
     protected array $__resources = [
         'view' => ViewMedicalProcurement::class,
@@ -24,7 +24,7 @@ class MedicalProcurement extends Procurement implements ContractsMedicalProcurem
 
     public function getMedicalProcurement(): mixed
     {
-        return static::$medical_procurement_model;
+        return $this->medical_procurement_model;
     }
 
     public function prepareShowMedicalProcurement(?Model $model = null, ?array $attributes = null): Model
@@ -40,7 +40,7 @@ class MedicalProcurement extends Procurement implements ContractsMedicalProcurem
         } else {
             $model->load($this->showUsingRelation());
         }
-        return static::$medical_procurement_model = $model;
+        return $this->medical_procurement_model = $model;
     }
 
     public function showMedicalProcurement(?Model $model = null): array
@@ -55,7 +55,7 @@ class MedicalProcurement extends Procurement implements ContractsMedicalProcurem
         $attributes ??= request()->all();
         $attributes['morphs'] = $this->MedicalProcurementModel()->getMorphClass();
         $procurement = $this->prepareStoreProcurement($attributes);
-        return static::$medical_procurement_model = $procurement;
+        return $this->medical_procurement_model = $procurement;
     }
 
     public function storeMedicalProcurement(): array
@@ -71,7 +71,7 @@ class MedicalProcurement extends Procurement implements ContractsMedicalProcurem
 
         $model = $this->medicalProcurement()->paginate(...$this->arrayValues($paginate_options));
 
-        return static::$medical_procurement_model = $model;
+        return $this->medical_procurement_model = $model;
     }
 
     public function viewMedicalProcurementPaginate(int $perPage = 50, array $columns = ['*'], string $pageName = 'page', ?int $page = null, ?int $total = null): array
