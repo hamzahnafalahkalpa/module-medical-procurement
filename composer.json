@@ -2,9 +2,9 @@
   "name": "hanafalah/module-medical-procurement",
   "type": "library",
   "require": {
-    "hanafalah/laravel-support": "dev-main as 1.0",
-    "hanafalah/module-transaction": "dev-main as 1.0",
-    "hanafalah/module-procurement": "dev-main as 1.0"
+    "hanafalah/laravel-support": "dev-main",
+    "hanafalah/module-transaction": "dev-main",
+    "hanafalah/module-procurement": "dev-main"
   },
   "autoload": {
     "psr-4": {
